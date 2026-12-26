@@ -1,0 +1,17 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "teleportcircle:block/teleport_circle",
+    "texture": "teleportcircle:block/teleport_circle"
+  },
+  "elements": [
+    {
+      "from": [ -8, 0.5, -8 ],
+      "to": [ 24, 0.5, 24 ],
+      "faces": {
+        "down": { "uv": [ 0, 0, 16, 16 ], "texture": "#texture" },
+        "up": { "uv": [ 0, 0, 16, 16 ], "texture": "#texture" }
+      }
+    }
+  ]
+}
