@@ -11,9 +11,11 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,12 +26,13 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
-public class TeleportCircleBlock extends Block {
+public class ChalkTeleportCircleBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE = Block.column(16, 0, 2);
 
-    public static final Block INSTANCE = new TeleportCircleBlock(
+    public static final Block INSTANCE = new ChalkTeleportCircleBlock(
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLACK)
                     .noOcclusion()
@@ -38,7 +41,7 @@ public class TeleportCircleBlock extends Block {
                     .lightLevel(_ -> 5)
                     .strength(3)
                     .pushReaction(PushReaction.POPPED)
-                    .setId(ResourceKey.create(Registries.BLOCK, TeleportCircle.id("teleport_circle")))
+                    .setId(ResourceKey.create(Registries.BLOCK, TeleportCircle.id("chalk_teleport_circle")))
     );
 
     public static final BlockItem ITEM = new BlockItem(
@@ -46,10 +49,10 @@ public class TeleportCircleBlock extends Block {
             new Item.Properties()
                     .useItemDescriptionPrefix()
                     .stacksTo(16)
-                    .setId(ResourceKey.create(Registries.ITEM, TeleportCircle.id("teleport_circle_supplies")))
+                    .setId(ResourceKey.create(Registries.ITEM, TeleportCircle.id("chalk_teleport_circle_supplies")))
     );
 
-    public TeleportCircleBlock(Properties properties) {
+    public ChalkTeleportCircleBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
@@ -85,5 +88,10 @@ public class TeleportCircleBlock extends Block {
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ChalkTeleportCircleBlockEntity(pos, state);
     }
 }
