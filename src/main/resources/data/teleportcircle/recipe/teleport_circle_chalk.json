@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bone",
+    "minecraft:lapis_lazuli",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "id": "teleportcircle:teleport_circle_chalk"
+  }
+}

@@ -1,4 +1,5 @@
 {
   "block.teleportcircle.chalk_teleport_circle": "Teleport Circle",
-  "item.teleportcircle.chalk_teleport_circle_supplies": "Teleport Circle Supplies"
+  "item.teleportcircle.chalk_teleport_circle_supplies": "Teleport Circle Supplies",
+  "item.teleportcircle.teleport_circle_chalk": "Arcane Chalk"
 }
