@@ -1,14 +1,16 @@
-package teleportcircle;
+package teleportcircle.common;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
+import teleportcircle.TeleportCircle;
 
 public class ChalkTeleportCircleBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -41,7 +44,7 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
                     .lightLevel(_ -> 5)
                     .strength(3)
                     .pushReaction(PushReaction.POPPED)
-                    .setId(ResourceKey.create(Registries.BLOCK, TeleportCircle.id("chalk_teleport_circle")))
+                    .setId(ResourceKey.create(Registries.BLOCK, TeleportCircle.id("chalk_circle")))
     );
 
     public static final BlockItem ITEM = new BlockItem(
@@ -49,7 +52,7 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
             new Item.Properties()
                     .useItemDescriptionPrefix()
                     .stacksTo(16)
-                    .setId(ResourceKey.create(Registries.ITEM, TeleportCircle.id("chalk_teleport_circle_supplies")))
+                    .setId(ResourceKey.create(Registries.ITEM, TeleportCircle.id("chalk_circle_supplies")))
     );
 
     public ChalkTeleportCircleBlock(Properties properties) {
@@ -93,5 +96,23 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ChalkTeleportCircleBlockEntity(pos, state);
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        for (int i = 0; i < 2; i++) {
+            float angle = random.nextFloat() * 2 * Mth.PI;
+            float dx = Mth.cos(angle);
+            float dz = Mth.sin(angle);
+            level.addParticle(
+                    ModParticleTypes.AMBIENCE,
+                    pos.getX() + 0.5F + dx * 1.4375F,
+                    pos.getY() + random.nextFloat() * 0.1F + random.nextFloat() * random.nextFloat(),
+                    pos.getZ() + 0.5F + dz * 1.4375F,
+                    0,
+                    0,
+                    0
+            );
+        }
     }
 }

@@ -10,6 +10,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import teleportcircle.common.ChalkTeleportCircleBlock;
+import teleportcircle.common.ChalkTeleportCircleBlockEntity;
+import teleportcircle.common.ModParticleTypes;
 
 public class TeleportCircle {
     public static final String MOD_ID = "teleportcircle";
@@ -24,10 +27,11 @@ public class TeleportCircle {
     }
 
     public static void initialize() {
-        Registry.register(BuiltInRegistries.BLOCK, id("chalk_teleport_circle"), ChalkTeleportCircleBlock.INSTANCE);
-        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("chalk_teleport_circle"), ChalkTeleportCircleBlockEntity.TYPE);
-        Registry.register(BuiltInRegistries.ITEM, id("chalk_teleport_circle_supplies"), ChalkTeleportCircleBlock.ITEM);
-        Registry.register(BuiltInRegistries.ITEM, id("teleport_circle_chalk"), new Item(new Item.Properties().setId(resource(Registries.ITEM, "teleport_circle_chalk"))));
+        Registry.register(BuiltInRegistries.BLOCK, id("chalk_circle"), ChalkTeleportCircleBlock.INSTANCE);
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("chalk_circle"), ChalkTeleportCircleBlockEntity.TYPE);
+        Registry.register(BuiltInRegistries.ITEM, id("chalk_circle_supplies"), ChalkTeleportCircleBlock.ITEM);
+        Registry.register(BuiltInRegistries.ITEM, id("chalk"), new Item(new Item.Properties().setId(resource(Registries.ITEM, "chalk"))));
+        Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("ambience"), ModParticleTypes.AMBIENCE);
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(output -> {
@@ -35,7 +39,7 @@ public class TeleportCircle {
                 });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
                 .register(output -> {
-                    output.accept(BuiltInRegistries.ITEM.getValue(id("teleport_circle_chalk")));
+                    output.accept(BuiltInRegistries.ITEM.getValue(id("chalk")));
                 });
     }
 }

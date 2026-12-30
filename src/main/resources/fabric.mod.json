@@ -19,12 +19,13 @@
 			"teleportcircle.TeleportCircle::initialize"
 		],
 		"client": [
-			"teleportcircle.client.TeleportCircleClient::initialize"
+			"teleportcircle.TeleportCircleClient::initialize"
 		]
 	},
 	"mixins": [
 		"teleportcircle.mixins.json"
 	],
+	"accessWidener": "teleportcircle.classtweaker",
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",

@@ -1,0 +1,4 @@
+classTweaker v1 official
+accessible field net/minecraft/client/renderer/pipeline/variant/ParticleRenderPipelineVariant VALUES Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;
+accessible method net/minecraft/client/particle/SuspendedTownParticle <init> (Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+accessible field net/minecraft/client/renderer/pipeline/variant/EntityRenderPipelineVariant VALUES Lnet/minecraft/client/renderer/pipeline/variant/VariantValuesList;

@@ -1,4 +1,4 @@
-package teleportcircle;
+package teleportcircle.common;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

@@ -1,8 +1,8 @@
 {
   "parent": "block/block",
   "textures": {
-    "particle": "teleportcircle:block/chalk_teleport_circle",
-    "texture": "teleportcircle:block/chalk_teleport_circle"
+    "particle": "teleportcircle:block/chalk_circle",
+    "texture": "teleportcircle:block/chalk_circle"
   },
   "elements": [
     {
