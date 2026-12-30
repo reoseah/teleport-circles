@@ -85,33 +85,34 @@ public class ChalkTeleportCircleBERenderer implements BlockEntityRenderer<ChalkT
                 poseStack,
                 glow(TeleportCircle.id("textures/entity/teleport_circle_glow.png")),
                 (pose, buffer) -> {
-                    renderGlowBox(pose.pose(), buffer, -0.9375F, 0, -0.9375F, 1.9375F, 1, 1.9375F, 0, 0.35F, 1F, 1F);
-                    renderGlowCylinder(pose.pose(), buffer, 0.5F, 0, 0.5F, 0.5F, 23 / 16F, 0, 0.35F, 1F, 1F);
+                    renderGlowBox(pose.pose(), buffer, -0.9375F, 0, -0.9375F, 1.9375F, 0.5F, 1.9375F, 0, 0.35F, 1F, 1F);
+                    renderGlowCylinder(pose.pose(), buffer, 0.5F, 0, 0.5F, 1, 23 / 16F, 0, 0.35F, 1F, 1F);
                 }
         );
     }
 
     private static void renderGlowBox(Matrix4fc matrix, VertexConsumer buffer, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, float red, float green, float blue, float alpha) {
+        final float u2 = (48 - 2) / 64F;
         // front face
-        buffer.addVertex(matrix, minX, minY, maxZ).setNormal(0, 0, 1).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, maxX, minY, maxZ).setNormal(0, 0, 1).setUv(0.75F, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, maxX, maxY, maxZ).setNormal(0, 0, 1).setUv(0.75F, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, minX, maxY, maxZ).setNormal(0, 0, 1).setUv(0, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, maxZ).setNormal(0, 0, 1).setUv(0, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, maxZ).setNormal(0, 0, 1).setUv(u2, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, maxZ).setNormal(0, 0, 1).setUv(u2, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, maxZ).setNormal(0, 0, 1).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
         // back face
-        buffer.addVertex(matrix, maxX, minY, minZ).setNormal(0, 0, -1).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, minX, minY, minZ).setNormal(0, 0, -1).setUv(0.75F, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, minX, maxY, minZ).setNormal(0, 0, -1).setUv(0.75F, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, maxX, maxY, minZ).setNormal(0, 0, -1).setUv(0, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, minZ).setNormal(0, 0, -1).setUv(0, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, minZ).setNormal(0, 0, -1).setUv(u2, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, minZ).setNormal(0, 0, -1).setUv(u2, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, minZ).setNormal(0, 0, -1).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
         // left face
-        buffer.addVertex(matrix, minX, minY, minZ).setNormal(-1, 0, 0).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, minX, minY, maxZ).setNormal(-1, 0, 0).setUv(0.75F, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, minX, maxY, maxZ).setNormal(-1, 0, 0).setUv(0.75F, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, minX, maxY, minZ).setNormal(-1, 0, 0).setUv(0, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, minZ).setNormal(-1, 0, 0).setUv(0, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, minY, maxZ).setNormal(-1, 0, 0).setUv(u2, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, maxZ).setNormal(-1, 0, 0).setUv(u2, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, minX, maxY, minZ).setNormal(-1, 0, 0).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
         // right face
-        buffer.addVertex(matrix, maxX, minY, maxZ).setNormal(1, 0, 0).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, maxX, minY, minZ).setNormal(1, 0, 0).setUv(0.75F, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, maxX, maxY, minZ).setNormal(1, 0, 0).setUv(0.75F, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
-        buffer.addVertex(matrix, maxX, maxY, maxZ).setNormal(1, 0, 0).setUv(0, 0).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, maxZ).setNormal(1, 0, 0).setUv(0, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, minY, minZ).setNormal(1, 0, 0).setUv(u2, 0.75F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, minZ).setNormal(1, 0, 0).setUv(u2, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
+        buffer.addVertex(matrix, maxX, maxY, maxZ).setNormal(1, 0, 0).setUv(0, 0.5F).setUv1(0, 0).setUv2(0, 0).setColor(red, green, blue, alpha);
     }
 
     private static void renderGlowCylinder(
@@ -150,27 +151,30 @@ public class ChalkTeleportCircleBERenderer implements BlockEntityRenderer<ChalkT
             float nx = Mth.cos(normalAngle);
             float nz = Mth.sin(normalAngle);
 
+            final float u1 = i * 8F / 64;
+            final float u2 = (i + 1) * 8F / 64;
+
             buffer.addVertex(matrix, x1, bottomY, z1)
                     .setNormal(nx, 0, nz)
-                    .setUv(0, 0.75F)
+                    .setUv(u1, 0.5F)
                     .setUv1(0, 0).setUv2(0, 0)
                     .setColor(red, green, blue, alpha);
 
             buffer.addVertex(matrix, x2, bottomY, z2)
                     .setNormal(nx, 0, nz)
-                    .setUv(0.25F, 0.75F)
+                    .setUv(u2, 0.5F)
                     .setUv1(0, 0).setUv2(0, 0)
                     .setColor(red, green, blue, alpha);
 
             buffer.addVertex(matrix, x2, topY, z2)
                     .setNormal(nx, 0, nz)
-                    .setUv(0.25F, 0.5F)
+                    .setUv(u2, 0)
                     .setUv1(0, 0).setUv2(0, 0)
                     .setColor(red, green, blue, alpha);
 
             buffer.addVertex(matrix, x1, topY, z1)
                     .setNormal(nx, 0, nz)
-                    .setUv(0, 0.5F)
+                    .setUv(u1, 0)
                     .setUv1(0, 0).setUv2(0, 0)
                     .setColor(red, green, blue, alpha);
         }
