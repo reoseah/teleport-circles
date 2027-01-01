@@ -13,7 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
@@ -31,7 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import teleportcircle.TeleportCircle;
 
-public class ChalkTeleportCircleBlock extends BaseEntityBlock {
+public class ChalkTeleportCircleBlock extends Block {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE = Block.column(16, 0, 2);
 
@@ -94,11 +93,6 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new ChalkTeleportCircleBlockEntity(pos, state);
-    }
-
-    @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         for (int i = 0; i < 2; i++) {
             float angle = random.nextFloat() * 2 * Mth.PI;
@@ -120,7 +114,7 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (state.getBlock() != oldState.getBlock() && level instanceof ServerLevel serverLevel) {
-            serverLevel.getAttachedOrCreate(CircleLevelData.TYPE).add(pos);
+            serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).add(pos);
         }
     }
 
@@ -128,7 +122,7 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
     public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
         super.destroy(level, pos, state);
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.getAttachedOrCreate(CircleLevelData.TYPE).remove(pos);
+            serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).remove(pos);
         }
     }
 
@@ -136,7 +130,7 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
     public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
         super.playerDestroy(level, player, pos, state, blockEntity, destroyedWith);
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.getAttachedOrCreate(CircleLevelData.TYPE).remove(pos);
+            serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).remove(pos);
         }
     }
 }
