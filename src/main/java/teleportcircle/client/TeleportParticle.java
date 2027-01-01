@@ -7,17 +7,15 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 
 public class TeleportParticle extends SuspendedTownParticle {
-    public final boolean isSubtractive;
+    public final boolean multiplicative;
 
-    protected TeleportParticle(
-            ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite
-    ) {
+    protected TeleportParticle(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite) {
         super(level, x, y, z, xa, ya, za, sprite);
 
-        this.isSubtractive = level.getRandom().nextBoolean();
+        this.multiplicative = level.getRandom().nextBoolean();
 
         float brightness = this.random.nextFloat();
-        if (this.isSubtractive) {
+        if (this.multiplicative) {
             this.rCol = 0.25F + brightness * 0.1F;
             this.gCol = 0.5F + 0.25F * brightness;
         } else {
@@ -35,7 +33,7 @@ public class TeleportParticle extends SuspendedTownParticle {
 
     @Override
     public Layer getLayer() {
-        return this.isSubtractive ? ModParticleLayers.MULTIPLICATIVE : ModParticleLayers.ADDITIVE;
+        return this.multiplicative ? ModParticleLayers.MULTIPLICATIVE : ModParticleLayers.ADDITIVE;
     }
 
     public SingleQuadParticle.FacingCameraMode getFacingCameraMode() {

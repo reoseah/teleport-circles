@@ -6,10 +6,12 @@ import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.CustomFeatureRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
@@ -89,6 +91,17 @@ public class ChalkTeleportCircleBERenderer implements BlockEntityRenderer<ChalkT
                     renderGlowCylinder(pose.pose(), buffer, 0.5F, 0, 0.5F, 1, 23 / 16F, 0, 0.35F, 1F, 1F);
                 }
         );
+//        submitNodeCollector.submitCustom(
+//                SubmitRenderPhases.ALWAYS_ON_TOP,
+//                new CustomFeatureRenderer.Submit(
+//                        poseStack.last().copy(),
+//                        glow(TeleportCircle.id("textures/entity/teleport_circle_glow.png")),
+//                        (pose, buffer) -> {
+//                            renderGlowBox(pose.pose(), buffer, -0.9375F, 0, -0.9375F, 1.9375F, 0.5F, 1.9375F, 0, 0.35F, 1F, 1F);
+//                            renderGlowCylinder(pose.pose(), buffer, 0.5F, 0, 0.5F, 1, 23 / 16F, 0, 0.35F, 1F, 1F);
+//                        }
+//                )
+//        );
     }
 
     private static void renderGlowBox(Matrix4fc matrix, VertexConsumer buffer, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, float red, float green, float blue, float alpha) {

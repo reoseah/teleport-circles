@@ -139,5 +139,4 @@ public class ChalkTeleportCircleBlock extends BaseEntityBlock {
             serverLevel.getAttachedOrCreate(CircleLevelData.TYPE).remove(pos);
         }
     }
-
 }
