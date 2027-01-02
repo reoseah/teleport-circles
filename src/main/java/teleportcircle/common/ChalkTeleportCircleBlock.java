@@ -1,5 +1,6 @@
 package teleportcircle.common;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -113,24 +114,49 @@ public class ChalkTeleportCircleBlock extends Block {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
+
         if (state.getBlock() != oldState.getBlock() && level instanceof ServerLevel serverLevel) {
-            serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).add(pos);
+            var entry = serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).add(pos);
+
+            var payload = new ClientboundAddEntryPayload(entry);
+            for (var player : serverLevel.players()) {
+                ServerPlayNetworking.send(player, payload);
+            }
         }
     }
 
     @Override
     public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
         super.destroy(level, pos, state);
+
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).remove(pos);
+            var entry = serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).remove(pos);
+            if (entry == null) {
+                return;
+            }
+
+            var payload = new ClientboundRemoveEntryPayload(entry);
+            for (var player : serverLevel.players()) {
+                ServerPlayNetworking.send(player, payload);
+            }
         }
     }
 
     @Override
     public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
         super.playerDestroy(level, player, pos, state, blockEntity, destroyedWith);
+
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).remove(pos);
+            var entry = serverLevel.getAttachedOrCreate(TeleportDataAttachment.TYPE).remove(pos);
+
+            if (entry == null) {
+                return;
+            }
+
+            var payload = new ClientboundRemoveEntryPayload(entry);
+            for (var levelPlayer : serverLevel.players()) {
+                ServerPlayNetworking.send(levelPlayer, payload);
+            }
         }
     }
 }

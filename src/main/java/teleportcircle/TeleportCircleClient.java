@@ -6,9 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import teleportcircle.client.TeleportCircleRenderingHandler;
 import teleportcircle.client.TeleportParticle;
-import teleportcircle.common.ModParticleTypes;
-import teleportcircle.common.TeleportDataAttachment;
-import teleportcircle.common.TeleportDataClientboundPayload;
+import teleportcircle.common.*;
 
 public class TeleportCircleClient {
     public static void initialize() {
@@ -18,8 +16,14 @@ public class TeleportCircleClient {
         LevelExtractionEvents.END_EXTRACTION.register(renderingHandler);
         LevelRenderEvents.COLLECT_SUBMITS.register(renderingHandler);
 
-        ClientPlayNetworking.registerGlobalReceiver(TeleportDataClientboundPayload.TYPE, (payload, context) -> {
+        ClientPlayNetworking.registerGlobalReceiver(ClientboundInitialEntriesPayload.TYPE, (payload, context) -> {
             context.player().level().setAttached(TeleportDataAttachment.TYPE, new TeleportDataAttachment(payload.entries()));
+        });
+        ClientPlayNetworking.registerGlobalReceiver(ClientboundAddEntryPayload.TYPE, (payload, context) -> {
+            context.player().level().getAttachedOrCreate(TeleportDataAttachment.TYPE).add(payload.entry());
+        });
+        ClientPlayNetworking.registerGlobalReceiver(ClientboundRemoveEntryPayload.TYPE, (payload, context) -> {
+            context.player().level().getAttachedOrCreate(TeleportDataAttachment.TYPE).remove(payload.entry());
         });
     }
 }

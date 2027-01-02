@@ -1,8 +1,10 @@
 package teleportcircle;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -33,7 +35,9 @@ public class TeleportCircle {
         Registry.register(BuiltInRegistries.ITEM, id("chalk"), new Item(new Item.Properties().setId(resource(Registries.ITEM, "chalk"))));
         Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("ambience"), ModParticleTypes.AMBIENCE);
 
-        PayloadTypeRegistry.clientboundPlay().register(TeleportDataClientboundPayload.TYPE, TeleportDataClientboundPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ClientboundInitialEntriesPayload.TYPE, ClientboundInitialEntriesPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ClientboundAddEntryPayload.TYPE, ClientboundAddEntryPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ClientboundRemoveEntryPayload.TYPE, ClientboundRemoveEntryPayload.STREAM_CODEC);
 
         TeleportDataAttachment.TYPE.getClass();
 
@@ -46,9 +50,14 @@ public class TeleportCircle {
                     output.accept(BuiltInRegistries.ITEM.getValue(id("arcane_ashes")));
                     output.accept(BuiltInRegistries.ITEM.getValue(id("chalk")));
                 });
+
         ServerPlayConnectionEvents.JOIN.register((listener, sender, _) -> {
             var entries = listener.player.level().getAttachedOrCreate(TeleportDataAttachment.TYPE).entries();
-            sender.sendPacket(new TeleportDataClientboundPayload(entries));
+            sender.sendPacket(new ClientboundInitialEntriesPayload(entries));
+        });
+        ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> {
+            var entries = destination.getAttachedOrCreate(TeleportDataAttachment.TYPE).entries();
+            ServerPlayNetworking.send(player, new ClientboundInitialEntriesPayload(entries));
         });
     }
 }

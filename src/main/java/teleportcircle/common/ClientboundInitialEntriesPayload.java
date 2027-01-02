@@ -8,14 +8,14 @@ import teleportcircle.TeleportCircle;
 
 import java.util.List;
 
-public record TeleportDataClientboundPayload(
+public record ClientboundInitialEntriesPayload(
         List<TeleportDataAttachment.Entry> entries) implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<TeleportDataClientboundPayload> TYPE = new CustomPacketPayload.Type<>(TeleportCircle.id("level_data"));
+    public static final CustomPacketPayload.Type<ClientboundInitialEntriesPayload> TYPE = new CustomPacketPayload.Type<>(TeleportCircle.id("initial_entries"));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, TeleportDataClientboundPayload> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundInitialEntriesPayload> STREAM_CODEC = StreamCodec.composite(
             TeleportDataAttachment.Entry.STREAM_CODEC.apply(ByteBufCodecs.list()),
-            TeleportDataClientboundPayload::entries,
-            TeleportDataClientboundPayload::new
+            ClientboundInitialEntriesPayload::entries,
+            ClientboundInitialEntriesPayload::new
     );
 
     @Override

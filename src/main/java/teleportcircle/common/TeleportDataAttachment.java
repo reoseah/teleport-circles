@@ -46,26 +46,35 @@ public class TeleportDataAttachment {
         }
     }
 
-    public void add(BlockPos pos) {
-        if (this.entriesByPos.containsKey(pos)) {
-            return;
-        }
+    public List<Entry> entries() {
+        return List.copyOf(this.entriesByUuid.values());
+    }
+
+    public Entry add(BlockPos pos) {
         var uuid = UUID.randomUUID();
         var entry = new Entry(uuid, pos.immutable());
         this.entriesByUuid.put(uuid, entry);
         this.entriesByPos.put(pos, entry);
+        return entry;
     }
 
-    public void remove(BlockPos pos) {
+    public void add(Entry entry) {
+        this.entriesByUuid.put(entry.id, entry);
+        this.entriesByPos.put(entry.pos, entry);
+    }
+
+    public Entry remove(BlockPos pos) {
         var entry = this.entriesByPos.remove(pos);
         if (entry == null) {
-            return;
+            return null;
         }
         this.entriesByUuid.remove(entry.id);
+        return entry;
     }
 
-    public List<Entry> entries() {
-        return List.copyOf(this.entriesByUuid.values());
+    public void remove(Entry entry) {
+        this.entriesByUuid.remove(entry.id);
+        this.entriesByPos.remove(entry.pos);
     }
 
     public record Entry(UUID id, BlockPos pos) {

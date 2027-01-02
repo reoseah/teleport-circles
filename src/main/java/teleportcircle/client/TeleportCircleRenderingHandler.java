@@ -5,11 +5,13 @@ import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.feature.CustomFeatureRenderer;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -55,7 +57,7 @@ public class TeleportCircleRenderingHandler implements LevelExtractionEvents.End
         );
     }
 
-    private boolean isStandingOverCircle;
+    private boolean canTeleport;
     private List<BlockPos> positions = new ArrayList<>();
 
     @Override
@@ -64,15 +66,15 @@ public class TeleportCircleRenderingHandler implements LevelExtractionEvents.End
         var minecraft = Minecraft.getInstance();
         var player = minecraft.player;
 
-        this.isStandingOverCircle = false;
-
+        this.canTeleport = false;
         this.positions.clear();
+
         for (var entry : level.getAttachedOrCreate(TeleportDataAttachment.TYPE).entriesByUuid.values()) {
             var pos = Vec3.atCenterOf(entry.pos());
             if (player.position().distanceToSqr(pos) < 256 * 256) {
                 this.positions.add(entry.pos().immutable());
                 if (player.position().distanceToSqr(pos) < 4) {
-                    this.isStandingOverCircle = true;
+                    this.canTeleport = true;
                 }
             }
         }
@@ -84,28 +86,38 @@ public class TeleportCircleRenderingHandler implements LevelExtractionEvents.End
         var submitNodeCollector = context.submitNodeCollector();
         var cameraRenderState = context.levelState().cameraRenderState;
 
-//        if (this.isStandingOverCircle) {
         poseStack.pushPose();
         poseStack.translate(cameraRenderState.pos.scale(-1));
         for (var pos : this.positions) {
             poseStack.pushPose();
             poseStack.translate(pos.getX(), pos.getY(), pos.getZ());
 
-//                submitNodeCollector.submitNameTag(poseStack, Vec3.ZERO, 0, Component.literal("Hello World"), false, 0xFF, cameraRenderState);
-
-            submitNodeCollector.submitCustomGeometry(
-                    poseStack,
-                    glow(GLOW_TEXTURE),
-                    (pose, buffer) -> {
-                        renderGlowBox(pose.pose(), buffer, -0.9375F, 0, -0.9375F, 1.9375F, 0.5F, 1.9375F, 0, 0.35F, 1F, 1F);
-                        renderGlowCylinder(pose.pose(), buffer, 0.5F, 0, 0.5F, 1, 23 / 16F, 0, 0.35F, 1F, 1F);
-                    }
-            );
+            if (this.canTeleport) {
+                submitNodeCollector.submitCustom(
+                        SubmitRenderPhases.ALWAYS_ON_TOP,
+                        new CustomFeatureRenderer.Submit(
+                                poseStack.last().copy(),
+                                glow(GLOW_TEXTURE),
+                                (pose, buffer) -> {
+                                    renderGlowBox(pose.pose(), buffer, -0.9375F, 0, -0.9375F, 1.9375F, 0.5F, 1.9375F, 0, 0.35F, 1F, 1F);
+                                    renderGlowCylinder(pose.pose(), buffer, 0.5F, 0, 0.5F, 1, 23 / 16F, 0, 0.35F, 1F, 1F);
+                                }
+                        )
+                );
+            } else {
+                submitNodeCollector.submitCustomGeometry(
+                        poseStack,
+                        glow(GLOW_TEXTURE),
+                        (pose, buffer) -> {
+                            renderGlowBox(pose.pose(), buffer, -0.9375F, 0, -0.9375F, 1.9375F, 0.5F, 1.9375F, 0, 0.35F, 1F, 1F);
+                            renderGlowCylinder(pose.pose(), buffer, 0.5F, 0, 0.5F, 1, 23 / 16F, 0, 0.35F, 1F, 1F);
+                        }
+                );
+            }
 
             poseStack.popPose();
         }
         poseStack.popPose();
-//        }
     }
 
     private static void renderFilledBox(Matrix4fc matrix, VertexConsumer buffer, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, float red, float green, float blue, float alpha) {
