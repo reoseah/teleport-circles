@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "tpmagic:block/chalk_circle"
+    },
+    "facing=east": {
+      "model": "tpmagic:block/chalk_circle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tpmagic:block/chalk_circle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tpmagic:block/chalk_circle",
+      "y": 270
+    }
+  }
+}

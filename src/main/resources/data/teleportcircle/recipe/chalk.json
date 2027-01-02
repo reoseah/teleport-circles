@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "teleportcircle:arcane_ashes",
+    "tpmagic:arcane_ashes",
     "minecraft:bone",
     "minecraft:magma_cream"
   ],
   "result": {
-    "id": "teleportcircle:chalk"
+    "id": "tpmagic:chalk"
   }
 }

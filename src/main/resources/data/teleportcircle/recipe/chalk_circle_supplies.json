@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "teleportcircle:chalk",
+    "tpmagic:chalk",
     "minecraft:paper",
     "minecraft:ender_pearl"
   ],
   "result": {
-    "id": "teleportcircle:chalk_circle_supplies"
+    "id": "tpmagic:chalk_circle_supplies"
   }
 }

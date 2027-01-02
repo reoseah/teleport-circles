@@ -5,6 +5,6 @@
   "experience": 2.0,
   "ingredient": "minecraft:enchanted_book",
   "result": {
-    "id": "teleportcircle:arcane_ashes"
+    "id": "tpmagic:arcane_ashes"
   }
 }

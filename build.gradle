@@ -15,7 +15,7 @@ dependencies {
 }
 
 loom {
-	accessWidenerPath = file("src/main/resources/teleportcircle.classtweaker")
+	accessWidenerPath = file("src/main/resources/tpmagic.classtweaker")
 }
 
 processResources {

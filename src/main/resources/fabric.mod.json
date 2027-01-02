@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "teleportcircle",
+	"id": "tpmagic",
 	"version": "${version}",
-	"name": "Teleport Circle",
+	"name": "Teleport Magic",
 	"description": "Diablo-like teleport circles",
 	"authors": [
 		"Reoseah"
@@ -12,20 +12,20 @@
 		"sources": "https://github.com/reoseah/teleport-circles"
 	},
 	"license": "MIT",
-	"icon": "assets/teleportcircle/icon.png",
+	"icon": "assets/tpmagic/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"teleportcircle.TeleportCircle::initialize"
+			"tpmagic.TeleportMagic::initialize"
 		],
 		"client": [
-			"teleportcircle.TeleportCircleClient::initialize"
+			"tpmagic.TeleportMagicClient::initialize"
 		]
 	},
 	"mixins": [
-		"teleportcircle.mixins.json"
+		"tpmagic.mixins.json"
 	],
-	"accessWidener": "teleportcircle.classtweaker",
+	"accessWidener": "tpmagic.classtweaker",
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",

@@ -1,0 +1,17 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "tpmagic:block/chalk_circle",
+    "texture": "tpmagic:block/chalk_circle"
+  },
+  "elements": [
+    {
+      "from": [ -16, 0.20, -16 ],
+      "to": [ 32, 0.20, 32 ],
+      "faces": {
+        "down": { "uv": [ 0, 0, 16, 16 ], "texture": "#texture" },
+        "up": { "uv": [ 0, 0, 16, 16 ], "texture": "#texture" }
+      }
+    }
+  ]
+}
